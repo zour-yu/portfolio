@@ -45,7 +45,7 @@ const techCategories: TechCategory[] = [
         name: "React & Next.js",
         badge: "v19 / v16 App Router",
         description: "Concurrent rendering, Server Components, SSR, static pre-rendering, Turbopack.",
-        repoRef: "WildGuard, AgriConnect, Portfolio",
+        repoRef: "AdminKit, WildGuard, Portfolio",
       },
       {
         name: "React Native & Expo",
@@ -169,7 +169,7 @@ const techCategories: TechCategory[] = [
         name: "PostgreSQL & Drizzle ORM",
         badge: "Relational ACID",
         description: "Relational schema design, type-safe queries, migration scripts, ACID transactions.",
-        repoRef: "AgriConnect, Revolt RV",
+        repoRef: "Revolt RV, Enterprise Apps",
       },
       {
         name: "Docker & Docker Compose",
@@ -222,7 +222,7 @@ const techCategories: TechCategory[] = [
         name: "Google Gemini AI",
         badge: "Generative AI",
         description: "@google/generative-ai integration, multi-modal prompts, automated catalog tagging.",
-        repoRef: "ThriftSL-backend, AgriConnect",
+        repoRef: "AdminKit, ThriftSL-backend",
       },
       {
         name: "Stripe API",
@@ -296,7 +296,7 @@ export function TechStack() {
             </p>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-900/60 border border-zinc-800 px-3.5 py-2 rounded-xl backdrop-blur-md">
+          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-3.5 py-2 rounded-xl">
             <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
             <span>4 Core Domains • 32 Technologies</span>
           </div>
@@ -321,7 +321,7 @@ export function TechStack() {
               className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 ${
                 activeFilter === cat.id
                   ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
-                  : "bg-zinc-900/40 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700"
+                : "bg-zinc-900/40 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700"
               }`}
             >
               {cat.title}
@@ -335,12 +335,11 @@ export function TechStack() {
             {filteredCategories.map((category, idx) => (
               <motion.div
                 key={category.id}
-                layout
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group relative rounded-xl bg-zinc-900/40 border border-zinc-800/80 p-7 backdrop-blur-md transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/60 hover:shadow-[0_0_35px_rgba(6,182,212,0.12)] overflow-hidden"
+                className="group relative rounded-xl bg-zinc-900/75 border border-zinc-800/80 p-7 transition-all duration-200 hover:border-zinc-700 hover:bg-zinc-900/95 hover:shadow-[0_0_35px_rgba(6,182,212,0.12)] overflow-hidden"
               >
                 {/* Subtle ambient hover gradient glow */}
                 <div

@@ -13,6 +13,8 @@ import {
 export function HoverRevealHero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafMoveRef = useRef<number | null>(null);
   const [isHovered, setIsHovered] = useState(false);
 
   // Smooth cursor-following movement using spring lerp physics
@@ -27,7 +29,7 @@ export function HoverRevealHero() {
   // for 100% cross-browser fidelity (Chrome, Safari, Edge, Firefox)
   useEffect(() => {
     const updateMask = () => {
-      if (!revealRef.current) return;
+      if (!revealRef.current || !isHovered) return;
       const x = smoothX.get();
       const y = smoothY.get();
       const maskGradient = `radial-gradient(260px circle at ${x}px ${y}px, black 35%, transparent 100%)`;
@@ -42,12 +44,13 @@ export function HoverRevealHero() {
       unsubX();
       unsubY();
     };
-  }, [smoothX, smoothY]);
+  }, [smoothX, smoothY, isHovered]);
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
     setIsHovered(true);
     if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
+    rectRef.current = containerRef.current.getBoundingClientRect();
+    const rect = rectRef.current;
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
@@ -59,19 +62,34 @@ export function HoverRevealHero() {
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    mouseX.set(x);
-    mouseY.set(y);
-    if (!isHovered) {
-      setIsHovered(true);
-    }
+    if (rafMoveRef.current) return;
+    rafMoveRef.current = requestAnimationFrame(() => {
+      rafMoveRef.current = null;
+      if (!containerRef.current) return;
+      if (!rectRef.current) {
+        rectRef.current = containerRef.current.getBoundingClientRect();
+      }
+      const rect = rectRef.current;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      mouseX.set(x);
+      mouseY.set(y);
+      if (!isHovered) {
+        setIsHovered(true);
+      }
+    });
   };
 
   const handleMouseLeave = () => {
+    if (rafMoveRef.current) {
+      cancelAnimationFrame(rafMoveRef.current);
+      rafMoveRef.current = null;
+    }
+    rectRef.current = null;
     // When the cursor leaves the hero container, smoothly fade the reveal layer opacity to 0
     setIsHovered(false);
   };

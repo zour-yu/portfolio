@@ -148,7 +148,7 @@ export function ContactSection() {
           {/* Left Column: Direct Contact Channels & Details */}
           <div className="lg:col-span-5 space-y-5">
             {/* Direct Email Card with One-Click Copy */}
-            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5 backdrop-blur-md hover:border-zinc-700 transition-all">
+            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-5 hover:border-zinc-700 transition-all">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3.5">
                   <div className="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-cyan-400">
@@ -187,7 +187,7 @@ export function ContactSection() {
             {/* Location & Timezone Badges */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Location Badge: Wattala, Sri Lanka */}
-              <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4 backdrop-blur-md space-y-1">
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-4 space-y-1">
                 <div className="flex items-center gap-2 text-cyan-400">
                   <MapPin className="h-4 w-4" />
                   <span className="text-[10px] font-mono uppercase text-zinc-400 tracking-wider">
@@ -201,7 +201,7 @@ export function ContactSection() {
               </div>
 
               {/* Timezone Badge: GMT+5:30 */}
-              <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4 backdrop-blur-md space-y-1">
+              <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-4 space-y-1">
                 <div className="flex items-center gap-2 text-cyan-400">
                   <Clock className="h-4 w-4" />
                   <span className="text-[10px] font-mono uppercase text-zinc-400 tracking-wider">
@@ -220,7 +220,7 @@ export function ContactSection() {
             </div>
 
             {/* Fast Response Guarantee */}
-            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-4 backdrop-blur-md flex items-center justify-between">
+            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-emerald-400">
                   <Zap className="h-4 w-4" />
@@ -238,7 +238,7 @@ export function ContactSection() {
                 href="https://github.com/zour-yu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/40 hover:bg-zinc-900/70 hover:border-zinc-700 transition-all backdrop-blur-md"
+                className="group flex items-center justify-between p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/75 hover:bg-zinc-900/95 hover:border-zinc-700 transition-all"
               >
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300 group-hover:text-white transition-colors">
@@ -258,7 +258,7 @@ export function ContactSection() {
                 href="https://linkedin.com/in/yasith2003"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/40 hover:bg-zinc-900/70 hover:border-zinc-700 transition-all backdrop-blur-md"
+                className="group flex items-center justify-between p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/75 hover:bg-zinc-900/95 hover:border-zinc-700 transition-all"
               >
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300 group-hover:text-white transition-colors">
@@ -287,7 +287,7 @@ export function ContactSection() {
 
           {/* Right Column: Clean Dark-Mode Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-7 sm:p-8 backdrop-blur-md">
+            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-7 sm:p-8">
               <div className="mb-6">
                 <h3 className="text-xl font-bold text-white">Send a Direct Message</h3>
                 <p className="text-xs text-zinc-400 mt-1">

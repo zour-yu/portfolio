@@ -43,19 +43,11 @@ export function HeroScrollCurtain({ children }: HeroScrollCurtainProps) {
     { clamp: true }
   );
 
-  // Soft corner curvature as the hero recedes in 3D space
-  const borderRadius = useTransform(
-    scrollY,
-    [0, scrollRange],
-    ["0px", shouldReduceMotion ? "0px" : "32px"],
-    { clamp: true }
-  );
-
-  // Smooth dimming opacity
+  // Smooth dimming opacity - drops to 0 when sheet covers it so GPU stops rendering
   const opacity = useTransform(
     scrollY,
-    [0, scrollRange * 0.75, scrollRange],
-    [1, 0.55, 0.25],
+    [0, scrollRange * 0.7, scrollRange],
+    [1, 0.45, 0],
     { clamp: true }
   );
 
@@ -63,11 +55,14 @@ export function HeroScrollCurtain({ children }: HeroScrollCurtainProps) {
   const overlayOpacity = useTransform(
     scrollY,
     [0, scrollRange * 0.7],
-    [0, 0.65],
+    [0, 0.8],
     { clamp: true }
   );
 
-  // Disable pointer events on the hero only once the sheet has fully covered it
+  // Fully toggle visibility and pointer events to hidden once sheet is over hero
+  const visibility = useTransform(scrollY, (v) =>
+    v >= scrollRange ? "hidden" : "visible"
+  );
   const pointerEvents = useTransform(scrollY, (v) =>
     v >= scrollRange ? "none" : "auto"
   );
@@ -78,12 +73,12 @@ export function HeroScrollCurtain({ children }: HeroScrollCurtainProps) {
         style={{
           scale,
           y,
-          borderRadius,
           opacity,
+          visibility,
           pointerEvents,
           transformOrigin: "center top",
         }}
-        className="relative w-full h-full overflow-hidden will-change-transform shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
+        className="relative w-full h-full overflow-hidden will-change-transform"
       >
         {children ? children : <HoverRevealHero />}
 

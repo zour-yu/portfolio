@@ -21,9 +21,36 @@ interface Project {
   tags: string[];
   liveUrl?: string;
   githubUrl: string;
+  featured?: boolean;
 }
 
 const projects: Project[] = [
+  {
+    id: "adminkit",
+    name: "AdminKit",
+    year: "2026, Nov",
+    role: "Core Author & Architect",
+    featured: true,
+    architectureSummary:
+      "An instant, declarative, API-driven admin dashboard studio generated directly from OpenAPI 3.0/3.1 backend specifications. Built as a Turborepo monorepo featuring automated Gemini AI workflow synthesis, a sandboxed AST expression evaluator, RBAC security, and native Express and FastAPI adapters.",
+    metrics: [
+      { label: "Architecture", value: "Turborepo Monorepo" },
+      { label: "Spec Standard", value: "OpenAPI 3.0 / 3.1" },
+      { label: "Intelligence", value: "Gemini AI & AST" },
+    ],
+    tags: [
+      "TypeScript",
+      "Turborepo",
+      "OpenAPI",
+      "Gemini AI",
+      "Node.js",
+      "FastAPI",
+      "AST Parser",
+      "pnpm",
+    ],
+    liveUrl: "https://github.com/zour-yu/admin-kit",
+    githubUrl: "https://github.com/zour-yu/admin-kit",
+  },
   {
     id: "wildguard",
     name: "WildGuard",
@@ -93,29 +120,6 @@ const projects: Project[] = [
     liveUrl: "https://github.com/zour-yu/ThriftSL-backend",
     githubUrl: "https://github.com/zour-yu/ThriftSL-backend",
   },
-  {
-    id: "agriconnect",
-    name: "AgriConnect",
-    year: "2026, May",
-    role: "Full-Stack Developer",
-    architectureSummary:
-      "A digital agriculture platform leveraging Google Gemini AI to analyze soil health telemetry and provide automated crop recommendations. Backed by high-performance Node.js REST APIs and a PostgreSQL relational database for farmer data persistence.",
-    metrics: [
-      { label: "Intelligence", value: "Gemini API" },
-      { label: "Database", value: "PostgreSQL" },
-      { label: "Frontend", value: "Next.js App" },
-    ],
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Gemini API",
-      "Tailwind CSS",
-    ],
-    liveUrl: "https://github.com/zour-yu",
-    githubUrl: "https://github.com/zour-yu",
-  },
 ];
 
 export function ProjectGrid() {
@@ -142,7 +146,7 @@ export function ProjectGrid() {
             href="https://github.com/zour-yu"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 font-mono text-xs text-zinc-300 hover:text-white bg-zinc-900/60 border border-zinc-800/80 px-3.5 py-2 rounded-xl backdrop-blur-md hover:border-zinc-700 transition-all"
+            className="flex items-center gap-2 font-mono text-xs text-zinc-300 hover:text-white bg-zinc-900/80 border border-zinc-800/80 px-3.5 py-2 rounded-xl hover:border-zinc-700 transition-all"
           >
             <GithubIcon className="h-4 w-4" />
             <span>View All GitHub Repositories</span>
@@ -158,13 +162,23 @@ export function ProjectGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="group relative flex flex-col justify-between bg-zinc-900/40 border border-zinc-800/80 rounded-xl p-7 hover:border-zinc-700 transition duration-300 backdrop-blur-md hover:bg-zinc-900/60 hover:shadow-[0_0_35px_rgba(6,182,212,0.12)]"
+              className={`group relative flex flex-col justify-between bg-zinc-900/75 border rounded-xl p-7 hover:border-zinc-700 transition duration-200 hover:bg-zinc-900/95 hover:shadow-[0_0_35px_rgba(6,182,212,0.12)] ${
+                project.featured
+                  ? "border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.06)]"
+                  : "border-zinc-800/80"
+              }`}
             >
               <div>
                 {/* Header Row: Role, Year, External Links */}
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      {project.featured && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-300 bg-cyan-950/70 border border-cyan-500/40 px-2 py-0.5 rounded-md shadow-[0_0_12px_rgba(6,182,212,0.2)]">
+                          <Sparkles className="h-3 w-3 text-cyan-400" />
+                          Featured Monorepo & Tooling
+                        </span>
+                      )}
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-2 py-0.5 rounded-md">
                         <UserCheck className="h-3 w-3" />
                         {project.role}

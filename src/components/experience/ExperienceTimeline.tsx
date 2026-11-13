@@ -26,7 +26,7 @@ const experiences: ExperienceItem[] = [
       "Pursuing BSc (Hons) in Information Technology specializing in Software Engineering. Dedicated to continuous self-driven learning, modern full-stack web development, and cloud/database engineering.",
     achievements: [
       "Building full-stack web applications using React, Next.js, Node.js, Nest.js, and SQL/NoSQL databases.",
-      "Developing production-ready applications including AgriConnect (Smart Agriculture Platform with Gemini API) and Revolt RV (E-Commerce Platform with Drizzle ORM).",
+      "Developing production-ready applications including AdminKit (Declarative OpenAPI Admin Generator & Turborepo Monorepo), WildGuard (Real-time Wildlife Tracking Platform), and Revolt RV (E-Commerce Platform with Drizzle ORM).",
       "Strengthening core foundations in data structures, algorithms, RESTful API design, and system architecture.",
     ],
     skills: [
@@ -108,7 +108,7 @@ export function ExperienceTimeline() {
                 }`}
               />
 
-              <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-6 backdrop-blur-md hover:border-zinc-700/80 hover:bg-zinc-900/60 transition-all">
+              <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/75 p-6 hover:border-zinc-700/80 hover:bg-zinc-900/95 transition-all">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
