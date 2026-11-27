@@ -3,15 +3,12 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Layout,
   Server,
   Database,
   Bot,
   Sparkles,
   Cpu,
   Smartphone,
-  CheckCircle2,
-  Filter,
 } from "lucide-react";
 
 interface SkillItem {
@@ -34,10 +31,10 @@ interface TechCategory {
 const techCategories: TechCategory[] = [
   {
     id: "frontend",
-    title: "Frontend & Mobile",
-    badge: "React, Next.js, React Native, Tailwind",
+    title: "Frontend, Mobile & Interactive",
+    badge: "React, Next.js, React Native, Unity C#",
     subtitle:
-      "High-performance reactive interfaces, cross-platform mobile apps with Expo, and modular component systems.",
+      "High-performance reactive interfaces, cross-platform mobile apps with Expo, data visualization, and real-time game systems.",
     icon: <Smartphone className="h-5 w-5 text-cyan-400" />,
     accentGlow: "from-cyan-500/20 via-blue-500/5 to-transparent",
     skills: [
@@ -45,7 +42,7 @@ const techCategories: TechCategory[] = [
         name: "React & Next.js",
         badge: "v19 / v16 App Router",
         description: "Concurrent rendering, Server Components, SSR, static pre-rendering, Turbopack.",
-        repoRef: "AdminKit, WildGuard, Portfolio",
+        repoRef: "AdminKit, ds-project, Portfolio",
       },
       {
         name: "React Native & Expo",
@@ -56,8 +53,8 @@ const techCategories: TechCategory[] = [
       {
         name: "TypeScript",
         badge: "Strict Mode",
-        description: "End-to-end static typing, generics, strict null safety, compiler paths.",
-        repoRef: "All Repositories",
+        description: "End-to-end static typing, generics, subpath exports, compiler paths.",
+        repoRef: "AdminKit, JusticeNow, WildGuard",
       },
       {
         name: "Tailwind CSS & NativeWind",
@@ -66,10 +63,10 @@ const techCategories: TechCategory[] = [
         repoRef: "WildGuard, JusticeNow, Portfolio",
       },
       {
-        name: "Leaflet Geospatial",
-        badge: "Mapping SDK",
-        description: "Interactive geospatial mapping, boundary polygons, real-time telemetry markers.",
-        repoRef: "WildGuard-frontend",
+        name: "Leaflet & Recharts",
+        badge: "Maps & Telemetry",
+        description: "Interactive geospatial mapping, boundary polygons, real-time telemetry charts.",
+        repoRef: "WildGuard-frontend, ds-project",
       },
       {
         name: "Zustand & Context",
@@ -84,22 +81,40 @@ const techCategories: TechCategory[] = [
         repoRef: "Portfolio UI",
       },
       {
+        name: "TanStack Table & Zod",
+        badge: "Data UI & Schemas",
+        description: "Declarative OpenAPI-driven data grids, runtime schema validation, AST visibility.",
+        repoRef: "AdminKit (admin-kit-yu)",
+      },
+      {
         name: "Vite & PostCSS",
         badge: "Build Tools",
-        description: "Sub-second HMR development servers, automated asset bundling, tree shaking.",
-        repoRef: "WildGuard, Web Apps",
+        description: "Sub-second HMR development servers, embedded SPA bundles, tree shaking.",
+        repoRef: "AdminKit, WildGuard, ds-project",
+      },
+      {
+        name: "Unity (C#) & HLSL Shaders",
+        badge: "Game Systems",
+        description: "Gameplay loops, enemy AI, weapon systems, ShaderLab/HLSL, moveset auditing.",
+        repoRef: "MiniShooterGame",
       },
     ],
   },
   {
     id: "backend",
     title: "Backend & Microservices",
-    badge: "Nest.js, Node.js, Express, Microservices",
+    badge: "Python, FastAPI, Nest.js, Node.js",
     subtitle:
-      "Modular enterprise microservices, decentralized domain nodes, and real-time bi-directional streaming architectures.",
+      "Modular enterprise microservices, Python AI APIs, decentralized domain nodes, and real-time streaming engines.",
     icon: <Server className="h-5 w-5 text-blue-400" />,
     accentGlow: "from-blue-500/20 via-indigo-500/5 to-transparent",
     skills: [
+      {
+        name: "Python & FastAPI",
+        badge: "ASGI / Starlette",
+        description: "Async REST services, mounted middleware adapters, OpenAPI docs, HTTPX clients.",
+        repoRef: "CloudOps-Agent, AdminKit FastAPI",
+      },
       {
         name: "Nest.js Modular Architecture",
         badge: "Microservices",
@@ -109,14 +124,20 @@ const techCategories: TechCategory[] = [
       {
         name: "Node.js & Express",
         badge: "REST Engines",
-        description: "High-throughput asynchronous APIs, custom middleware pipelines, routing.",
-        repoRef: "WildGuard, ThriftSL, ds-project",
+        description: "High-throughput asynchronous APIs, custom middleware pipelines, static routing.",
+        repoRef: "AdminKit, WildGuard, ds-project",
       },
       {
         name: "Decentralized Microservices",
         badge: "Distributed Nodes",
         description: "Independent service nodes: Auth, Appointment, Doctor, Telemedicine, Payment.",
         repoRef: "ds-project microservices",
+      },
+      {
+        name: "Pydantic & Typer CLI",
+        badge: "Structured Python",
+        description: "Typed settings & structured LLM schemas, Rich terminal UIs, Jinja2 templates.",
+        repoRef: "SiftBench, CloudOps-Agent",
       },
       {
         name: "Socket.io & WebSockets",
@@ -143,19 +164,19 @@ const techCategories: TechCategory[] = [
         repoRef: "ThriftSL, WildGuard-backend",
       },
       {
-        name: "RESTful API Architecture",
-        badge: "API Contracts",
-        description: "Standardized response envelopes, status codes, CORS policies, rate limiting.",
-        repoRef: "All Backend Services",
+        name: "RESTful & OpenAPI Contracts",
+        badge: "OpenAPI 3.0 / 3.1",
+        description: "Schema introspection, drift detection, standardized responses, CORS & rate limits.",
+        repoRef: "AdminKit, All Backend Services",
       },
     ],
   },
   {
     id: "databases-cloud",
-    title: "Databases & Cloud Infrastructure",
-    badge: "MongoDB, PostgreSQL, Docker, Firebase",
+    title: "Databases, Cloud & Infra",
+    badge: "MongoDB, PostgreSQL, Docker, Nginx, CI/CD",
     subtitle:
-      "Document and relational data stores, multi-container Docker orchestration, and cloud media delivery networks.",
+      "Document and relational data stores, multi-container Docker orchestration, reverse proxies, and automated pipelines.",
     icon: <Database className="h-5 w-5 text-emerald-400" />,
     accentGlow: "from-emerald-500/20 via-teal-500/5 to-transparent",
     skills: [
@@ -174,8 +195,20 @@ const techCategories: TechCategory[] = [
       {
         name: "Docker & Docker Compose",
         badge: "Containerization",
-        description: "Multi-container service orchestration, isolated networks, volume mapping.",
-        repoRef: "ds-project docker mesh",
+        description: "Multi-stage python:3.12-slim non-root images, isolated service meshes, Compose.",
+        repoRef: "CloudOps-Agent, ds-project",
+      },
+      {
+        name: "Nginx Reverse Proxy",
+        badge: "Edge Routing",
+        description: "Containerized HTTP reverse proxy routing traffic from port 80 to FastAPI.",
+        repoRef: "CloudOps-Agent",
+      },
+      {
+        name: "GitHub Actions & Turborepo",
+        badge: "CI/CD & Monorepos",
+        description: "Automated lint/test/build workflows, pnpm workspaces, Changesets releases.",
+        repoRef: "AdminKit, CloudOps-Agent",
       },
       {
         name: "Firebase & Cloud Messaging",
@@ -202,27 +235,39 @@ const techCategories: TechCategory[] = [
         repoRef: "Portfolio, Web Applications",
       },
       {
-        name: "Git & GitHub",
-        badge: "Version Control",
-        description: "Semantic branching, multi-repo architecture, code review pull requests.",
+        name: "Git & npm Publishing",
+        badge: "Package Distribution",
+        description: "Published admin-kit-yu CLI & SDK packages, semantic versioning, changelogs.",
         repoRef: "github.com/zour-yu",
       },
     ],
   },
   {
     id: "ai-tools",
-    title: "AI, APIs & DevOps Testing",
-    badge: "Gemini AI, Stripe, Twilio, Jest",
+    title: "AI, Evaluation & Testing",
+    badge: "Gemini AI, RAG Eval, MCP, Pytest, Jest",
     subtitle:
-      "Generative AI model orchestration, enterprise third-party APIs, authentication, and test automation.",
+      "Agentic tool-calling workflows, LLM-as-a-Judge regression testing, enterprise APIs, and automated quality gates.",
     icon: <Bot className="h-5 w-5 text-purple-400" />,
     accentGlow: "from-purple-500/20 via-pink-500/5 to-transparent",
     skills: [
       {
         name: "Google Gemini AI",
-        badge: "Generative AI",
-        description: "@google/generative-ai integration, multi-modal prompts, automated catalog tagging.",
-        repoRef: "AdminKit, ThriftSL-backend",
+        badge: "google-genai SDK",
+        description: "Interactions API tool-calling loops, structured Pydantic outputs, catalog enrichment.",
+        repoRef: "SiftBench, CloudOps-Agent, AdminKit, ThriftSL",
+      },
+      {
+        name: "Prompt & RAG Evaluation",
+        badge: "LLM-as-a-Judge",
+        description: "Deterministic JSON/latency assertions paired with 1–5 faithfulness grading.",
+        repoRef: "SiftBench",
+      },
+      {
+        name: "Agentic Workflows & MCP",
+        badge: "Tool Calling & MCP",
+        description: "Automated log triage agents, health check tools, Model Context Protocol setups.",
+        repoRef: "CloudOps-Agent, MiniShooterGame",
       },
       {
         name: "Stripe API",
@@ -237,10 +282,16 @@ const techCategories: TechCategory[] = [
         repoRef: "notification-service, ThriftSL",
       },
       {
-        name: "OAuth 2.0 & JWT Security",
+        name: "OAuth 2.0, JWT & RBAC",
         badge: "Identity & Auth",
-        description: "Passport Google OAuth2, JWT access & refresh tokens, bcrypt cryptographic hashing.",
-        repoRef: "JusticeNow-backend, ds-project",
+        description: "Passport Google OAuth2, JWT tokens, bcrypt hashing, declarative RBAC gating.",
+        repoRef: "AdminKit, JusticeNow, ds-project",
+      },
+      {
+        name: "Pytest & Ruff",
+        badge: "Python QA",
+        description: "Offline mocked LLM/HTTP unit test suites, strict linting, CI exit-code gates.",
+        repoRef: "SiftBench, CloudOps-Agent",
       },
       {
         name: "Jest & ts-jest",
@@ -249,16 +300,10 @@ const techCategories: TechCategory[] = [
         repoRef: "JusticeNow-backend, WildGuard-backend",
       },
       {
-        name: "Supertest & Integration Tests",
+        name: "Supertest & Node Test Runner",
         badge: "API E2E Testing",
-        description: "Programmatic HTTP route assertion, endpoint status validation, payload testing.",
-        repoRef: "JusticeNow-backend, WildGuard-backend",
-      },
-      {
-        name: "Class Validator & Transformer",
-        badge: "DTO Validation",
-        description: "Decorator-based runtime payload validation, sanitization, strict type constraints.",
-        repoRef: "JusticeNow-backend",
+        description: "Programmatic HTTP route assertion, tsx test suites, endpoint validation.",
+        repoRef: "AdminKit, JusticeNow, WildGuard",
       },
       {
         name: "Playwright & Automation",
@@ -269,6 +314,11 @@ const techCategories: TechCategory[] = [
     ],
   },
 ];
+
+const totalTechnologies = techCategories.reduce(
+  (sum, category) => sum + category.skills.length,
+  0
+);
 
 export function TechStack() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -286,19 +336,20 @@ export function TechStack() {
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/60 text-xs font-mono text-cyan-400">
               <Cpu className="h-3 w-3" />
-              <span>Technical Competencies & Verified Experience</span>
+              <span>Technical Competencies &amp; Verified Experience</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Core Tech Stack & Tools
+              Core Tech Stack &amp; Tools
             </h2>
             <p className="text-zinc-400 max-w-2xl text-sm sm:text-base leading-relaxed">
-              Researched and verified directly across my GitHub repositories (@zour-yu) — spanning mobile applications, decentralized microservices, real-time WebSockets, and AI integrations.
+              Verified directly across my GitHub repositories (@zour-yu) — spanning AI
+              agents &amp; RAG evaluation, full-stack TypeScript &amp; Python systems, mobile apps, and containerized microservices.
             </p>
           </div>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-3.5 py-2 rounded-xl">
             <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-            <span>4 Core Domains • 32 Technologies</span>
+            <span>{techCategories.length} Core Domains • {totalTechnologies} Technologies</span>
           </div>
         </div>
 
@@ -306,25 +357,25 @@ export function TechStack() {
         <div className="flex flex-wrap items-center gap-2 mb-10 pb-2 border-b border-zinc-800/60">
           <button
             onClick={() => setActiveFilter("all")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 cursor-pointer ${
               activeFilter === "all"
                 ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
                 : "bg-zinc-900/40 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700"
             }`}
           >
-            All Domains (32)
+            All Domains ({totalTechnologies})
           </button>
           {techCategories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveFilter(cat.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 cursor-pointer ${
                 activeFilter === cat.id
                   ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/40 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
-                : "bg-zinc-900/40 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700"
+                  : "bg-zinc-900/40 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700"
               }`}
             >
-              {cat.title}
+              {cat.title} ({cat.skills.length})
             </button>
           ))}
         </div>
@@ -369,7 +420,7 @@ export function TechStack() {
                   </p>
 
                   {/* Skills Grid with Subtle Hover Glow on Each Chip */}
-                  <div className={`grid grid-cols-1 ${activeFilter === "all" ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"} gap-3`}>
+                  <div className={`grid grid-cols-1 ${activeFilter === "all" ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-5"} gap-3`}>
                     {category.skills.map((skill) => (
                       <div
                         key={skill.name}

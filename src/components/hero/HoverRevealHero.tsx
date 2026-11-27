@@ -187,8 +187,8 @@ export function HoverRevealHero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="relative z-20 mt-6 text-base sm:text-xl text-zinc-300 max-w-2xl leading-relaxed font-normal"
         >
-          Full Stack Software Engineer specializing in distributed architectures,
-          modern web, and interactive interfaces.
+          Full Stack &amp; AI Systems Engineer building distributed architectures,
+          agentic developer tooling, and interactive interfaces.
         </motion.p>
 
         {/* Action Buttons */}

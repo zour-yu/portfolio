@@ -28,15 +28,21 @@ export const metadata: Metadata = {
     template: "%s | Yasith Rathnayaka",
   },
   description:
-    "Portfolio of Yasith Rathnayaka — Software Engineering undergraduate at SLIIT specializing in full-stack web development with Next.js, React, Node.js, and SQL databases.",
+    "Portfolio of Yasith Rathnayaka — Software Engineering undergraduate at SLIIT specializing in full-stack web development, AI agent & evaluation tooling, Python/FastAPI, Next.js, Node.js, and distributed systems.",
   keywords: [
     "Yasith Rathnayaka",
     "Software Engineering",
     "Full Stack Developer",
+    "AI Agents",
+    "LLM Evaluation",
     "Next.js",
     "React",
+    "Python",
+    "FastAPI",
     "Node.js",
     "Nest.js",
+    "Docker",
+    "Turborepo",
     "PostgreSQL",
     "MongoDB",
     "TypeScript",
@@ -51,13 +57,14 @@ export const metadata: Metadata = {
     url: "https://github.com/zour-yu",
     title: "Yasith Rathnayaka | Software Engineering & Full Stack Developer",
     description:
-      "Software Engineering undergraduate specializing in full-stack web development using React, Next.js, Node.js, and SQL databases.",
+      "Software Engineering undergraduate building distributed architectures, AI agent & RAG evaluation tooling, and full-stack web systems with Next.js, Python, FastAPI, and Node.js.",
     siteName: "Yasith Rathnayaka Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Yasith Rathnayaka | Software Engineer",
-    description: "Full Stack Web Developer specializing in React, Next.js, Node.js, and SQL databases.",
+    description:
+      "Full Stack & AI Systems Engineer specializing in Next.js, Python, FastAPI, Node.js, Docker, and distributed architectures.",
   },
   robots: {
     index: true,
