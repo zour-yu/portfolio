@@ -59,16 +59,16 @@ export async function POST(req: Request) {
             <meta charset="utf-8" />
             <style>
               body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #09090b; color: #f4f4f5; margin: 0; padding: 32px 16px; }
-              .container { max-width: 600px; margin: 0 auto; background: #121217; border: 1px solid #27272a; border-radius: 12px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+              .container { max-width: 600px; margin: 0 auto; background: #121217; border: 1px solid #27272a; border-radius: 0; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
               .header { border-bottom: 1px solid #27272a; padding-bottom: 16px; margin-bottom: 24px; }
-              .badge { display: inline-block; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); color: #38bdf8; font-size: 11px; font-family: monospace; padding: 4px 10px; rounded-full; border-radius: 9999px; text-transform: uppercase; font-weight: 600; }
+              .badge { display: inline-block; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); color: #38bdf8; font-size: 11px; font-family: monospace; padding: 4px 10px; border-radius: 0; text-transform: uppercase; font-weight: 600; }
               .title { font-size: 20px; font-weight: bold; color: #ffffff; margin: 12px 0 0 0; }
-              .meta-box { background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 14px 18px; margin-bottom: 20px; }
+              .meta-box { background: #18181b; border: 1px solid #27272a; border-radius: 0; padding: 14px 18px; margin-bottom: 20px; }
               .meta-row { display: flex; font-size: 13px; margin: 4px 0; }
               .meta-label { color: #a1a1aa; width: 80px; font-family: monospace; }
               .meta-value { color: #ffffff; font-weight: 500; }
               .message-title { font-size: 13px; font-family: monospace; color: #a1a1aa; text-transform: uppercase; margin-bottom: 8px; }
-              .message-content { background: #09090b; border: 1px solid #27272a; border-radius: 8px; padding: 16px; font-size: 14px; line-height: 1.6; color: #e4e4e7; white-space: pre-wrap; word-break: break-word; }
+              .message-content { background: #09090b; border: 1px solid #27272a; border-radius: 0; padding: 16px; font-size: 14px; line-height: 1.6; color: #e4e4e7; white-space: pre-wrap; word-break: break-word; }
               .footer { margin-top: 24px; border-top: 1px solid #27272a; padding-top: 14px; font-size: 11px; color: #71717a; text-align: center; }
             </style>
           </head>

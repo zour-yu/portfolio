@@ -36,12 +36,12 @@ test.describe("Contact Form & API Route Tests", () => {
     await messageInput.fill("We have an open software engineering role we would love to discuss with you.");
 
     // Click submit
-    const submitBtn = page.getByRole("button", { name: /Transmit Message/i });
+    const submitBtn = page.getByRole("button", { name: /Send Message/i });
     await submitBtn.click();
 
     // Verify either success state or informative fallback message appears
     await expect(
-      page.locator("text=Message Dispatched").or(page.locator("text=Resend API key is not yet configured"))
+      page.locator("text=Message Sent").or(page.locator("text=Resend API key is not yet configured"))
     ).toBeVisible({ timeout: 5000 });
   });
 });

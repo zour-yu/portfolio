@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import {
   ArrowRight,
-  Code2,
   Terminal,
   ChevronDown,
 } from "lucide-react";
@@ -147,79 +146,67 @@ export function HoverRevealHero() {
       </motion.div>
 
       {/* =========================================================================
-          Layer 2 (z-20+): ALL text, buttons, status badges, interactive UI
+          Layer 2 (z-20+): ALL text, buttons, interactive UI
           The mask remains strictly underneath all foreground content
           ========================================================================= */}
       <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-32 flex flex-col items-center text-center pointer-events-auto">
-        {/* Subtle Status Badge */}
+        {/* Eyebrow Identity */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="relative z-20 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-xl mb-8 shadow-lg shadow-black/40 hover:border-cyan-500/40 transition-colors"
+          transition={{ duration: 0.45, delay: 0.1 }}
+          className="relative z-20 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-none border border-zinc-800 bg-zinc-950/80 backdrop-blur-md mb-8"
         >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
-          </span>
-          <span className="font-mono text-xs font-medium text-zinc-300 tracking-wide">
-            Available for Software Engineering Roles
+          <span className="font-mono text-xs font-medium text-cyan-400 tracking-wide uppercase">
+            Yasith Rathnayaka · Colombo, Sri Lanka
           </span>
         </motion.div>
 
-        {/* Large Bold Headline */}
+        {/* Direct, Grounded Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative z-20 text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] max-w-4xl"
+          transition={{ duration: 0.55, delay: 0.15 }}
+          className="relative z-20 text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-4xl"
         >
-          Building{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-cyan-200 to-cyan-400">
-            Resilient Digital Systems
+          Full-stack engineer building{" "}
+          <span className="text-cyan-400">
+            backend systems &amp; dev tools.
           </span>
         </motion.h1>
 
-        {/* Subtitle */}
+        {/* Grounded Bio */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.55, delay: 0.25 }}
           className="relative z-20 mt-6 text-base sm:text-xl text-zinc-300 max-w-2xl leading-relaxed font-normal"
         >
-          Full Stack &amp; AI Systems Engineer building distributed architectures,
-          agentic developer tooling, and interactive interfaces.
+          Software Engineering undergraduate at SLIIT. I build web platforms,
+          APIs, and AI CLI tooling in TypeScript, Python, and C#.
         </motion.p>
 
         {/* Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.55, delay: 0.35 }}
           className="relative z-20 mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <a
             href="#work"
-            className="group relative inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_25px_rgba(6,182,212,0.3)] hover:shadow-[0_0_35px_rgba(6,182,212,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="group relative inline-flex items-center gap-2.5 rounded-none bg-zinc-100 px-6 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-white transition-colors"
           >
-            <span>Explore Work</span>
+            <span>View Projects</span>
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </a>
 
           <a
-            href="#stack"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/70 backdrop-blur-md px-5 py-3.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-850 hover:border-zinc-700 transition-all"
-          >
-            <Code2 className="h-4 w-4 text-cyan-400" />
-            <span>Tech Stack</span>
-          </a>
-
-          <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3.5 text-sm font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
+            className="inline-flex items-center gap-2 rounded-none border border-zinc-700 bg-zinc-950/75 backdrop-blur-md px-6 py-3.5 text-sm font-medium text-zinc-200 hover:text-white hover:border-zinc-500 transition-colors"
           >
-            <Terminal className="h-4 w-4 text-zinc-500" />
-            <span>Contact</span>
+            <Terminal className="h-4 w-4 text-cyan-400" />
+            <span>Contact Me</span>
           </a>
         </motion.div>
       </div>

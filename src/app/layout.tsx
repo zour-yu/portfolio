@@ -83,8 +83,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} dark`}
     >
       <body className="min-h-screen bg-zinc-950 text-zinc-100 antialiased font-sans selection:bg-cyan-500/20 selection:text-cyan-200 overflow-x-clip">
-        <div className="fixed inset-0 pointer-events-none bg-grid-pattern opacity-60 z-0 transform-gpu" />
-        <div className="fixed inset-0 pointer-events-none bg-radial-gradient z-0 transform-gpu" />
+        <div className="fixed inset-0 pointer-events-none bg-grid-pattern opacity-35 z-0 transform-gpu" />
+        <div className="fixed inset-0 pointer-events-none bg-radial-gradient opacity-75 z-0 transform-gpu" />
         <SmoothScrollProvider>
           <div className="relative z-10 flex min-h-screen flex-col">
             {children}

@@ -18,7 +18,7 @@ test.describe("Portfolio Hover Reveal Hero & Page Tests", () => {
 
     // Verify headline text sits above mask and is visible
     const headline = page.getByRole("heading", {
-      name: /Building Resilient Digital Systems/i,
+      name: /Full-stack engineer building backend systems/i,
     });
     await expect(headline).toBeVisible();
 

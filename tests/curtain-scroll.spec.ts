@@ -19,7 +19,7 @@ test.describe("Hero Curtain Scroll Overlap Effect Tests", () => {
     await page.waitForTimeout(500);
 
     // Verify work section is visible and advancing
-    const workHeading = page.getByRole("heading", { name: /Featured Projects/i });
+    const workHeading = page.getByRole("heading", { name: /Selected Projects/i });
     await expect(workHeading).toBeVisible();
 
     await page.screenshot({
@@ -41,7 +41,7 @@ test.describe("Hero Curtain Scroll Overlap Effect Tests", () => {
     await page.waitForTimeout(500);
 
     const headline = page.getByRole("heading", {
-      name: /Building Resilient Digital Systems/i,
+      name: /Full-stack engineer building backend systems/i,
     });
     await expect(headline).toBeVisible();
   });

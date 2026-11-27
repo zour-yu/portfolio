@@ -8,10 +8,7 @@ import {
   Check,
   Send,
   Clock,
-  Zap,
-  Sparkles,
   ArrowUpRight,
-  ShieldCheck,
   AlertCircle,
   Loader2,
   MapPin,
@@ -129,43 +126,41 @@ export function ContactSection() {
     <section id="contact" className="py-24 relative border-t border-zinc-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/60 text-xs font-mono text-cyan-400">
-            <Sparkles className="h-3 w-3" />
-            <span>Direct Communication Channel</span>
+        <div className="mb-14 space-y-2.5">
+          <div className="font-mono text-xs text-cyan-400 tracking-wider uppercase">
+            04 / Contact
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Initiate a Conversation
+            Get in Touch
           </h2>
           <p className="text-zinc-400 max-w-xl text-sm sm:text-base leading-relaxed">
-            Interested in discussing software engineering opportunities, internships, or
-            collaborative technical projects? Reach out directly.
+            Open to software engineering internships, junior roles, and technical collaborations.
           </p>
         </div>
 
         {/* Responsive Two-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct Contact Channels & Details */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-4">
             {/* Direct Email Card with One-Click Copy */}
-            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-5 hover:border-zinc-700 transition-all">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3.5">
-                  <div className="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-cyan-400">
+            <div className="rounded-none border border-zinc-800/80 bg-zinc-900/75 p-5 hover:border-zinc-700 transition-colors">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="p-2.5 rounded-none bg-zinc-950 border border-zinc-800 text-cyan-400 shrink-0">
                     <Mail className="h-4 w-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[10px] font-mono uppercase text-zinc-400 tracking-wider">
-                      Primary Email
+                      Email
                     </div>
-                    <div className="text-sm font-mono font-medium text-white">
+                    <div className="text-sm font-mono font-medium text-white truncate">
                       {email}
                     </div>
                   </div>
                 </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-none bg-zinc-950 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-colors cursor-pointer shrink-0"
                   title="Copy email to clipboard"
                   aria-label="Copy email address"
                 >
@@ -184,10 +179,9 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Location & Timezone Badges */}
+            {/* Location & Timezone */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Location Badge: Wattala, Sri Lanka */}
-              <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-4 space-y-1">
+              <div className="rounded-none border border-zinc-800/80 bg-zinc-900/75 p-4 space-y-1">
                 <div className="flex items-center gap-2 text-cyan-400">
                   <MapPin className="h-4 w-4" />
                   <span className="text-[10px] font-mono uppercase text-zinc-400 tracking-wider">
@@ -197,38 +191,20 @@ export function ContactSection() {
                 <div className="text-sm font-bold text-white font-mono">
                   Wattala, Sri Lanka
                 </div>
-                <p className="text-[11px] text-zinc-400">Open to Remote & Onsite</p>
+                <p className="text-[11px] text-zinc-400">Remote &amp; Onsite</p>
               </div>
 
-              {/* Timezone Badge: GMT+5:30 */}
-              <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-4 space-y-1">
+              <div className="rounded-none border border-zinc-800/80 bg-zinc-900/75 p-4 space-y-1">
                 <div className="flex items-center gap-2 text-cyan-400">
                   <Clock className="h-4 w-4" />
                   <span className="text-[10px] font-mono uppercase text-zinc-400 tracking-wider">
                     Timezone
                   </span>
                 </div>
-                <div className="text-sm font-bold text-white font-mono flex items-center gap-2">
-                  <span>GMT+5:30</span>
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                  </span>
+                <div className="text-sm font-bold text-white font-mono">
+                  GMT+5:30
                 </div>
                 <p className="text-[11px] text-zinc-400">Sri Lanka Standard Time</p>
-              </div>
-            </div>
-
-            {/* Fast Response Guarantee */}
-            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-emerald-400">
-                  <Zap className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-white font-mono">&lt; 24h Response Guarantee</div>
-                  <div className="text-[11px] text-zinc-400">Prompt responses for all professional inquiries</div>
-                </div>
               </div>
             </div>
 
@@ -238,17 +214,17 @@ export function ContactSection() {
                 href="https://github.com/zour-yu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/75 hover:bg-zinc-900/95 hover:border-zinc-700 transition-all"
+                className="group flex items-center justify-between p-4 rounded-none border border-zinc-800/80 bg-zinc-900/75 hover:bg-zinc-900/95 hover:border-zinc-700 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300 group-hover:text-white transition-colors">
+                  <div className="p-2 rounded-none bg-zinc-950 border border-zinc-800 text-zinc-300 group-hover:text-white transition-colors">
                     <GithubIcon className="h-4 w-4" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
                       github.com/zour-yu
                     </div>
-                    <div className="text-[11px] text-zinc-400">Personal repositories</div>
+                    <div className="text-[11px] text-zinc-400">GitHub</div>
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -258,56 +234,46 @@ export function ContactSection() {
                 href="https://linkedin.com/in/yasith2003"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-xl border border-zinc-800/80 bg-zinc-900/75 hover:bg-zinc-900/95 hover:border-zinc-700 transition-all"
+                className="group flex items-center justify-between p-4 rounded-none border border-zinc-800/80 bg-zinc-900/75 hover:bg-zinc-900/95 hover:border-zinc-700 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300 group-hover:text-white transition-colors">
+                  <div className="p-2 rounded-none bg-zinc-950 border border-zinc-800 text-zinc-300 group-hover:text-white transition-colors">
                     <LinkedinIcon className="h-4 w-4" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
                       yasith2003
                     </div>
-                    <div className="text-[11px] text-zinc-400">LinkedIn network</div>
+                    <div className="text-[11px] text-zinc-400">LinkedIn</div>
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </div>
-
-            {/* Availability Banner */}
-            <div className="rounded-xl border border-cyan-500/20 bg-cyan-950/20 p-4 flex items-center gap-3">
-              <ShieldCheck className="h-5 w-5 text-cyan-400 shrink-0" />
-              <div className="text-xs text-zinc-300 leading-snug">
-                <span className="font-semibold text-white">Open to Opportunities:</span>{" "}
-                Available for Software Engineering positions, internships, and junior engineering roles across the stack.
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: Clean Dark-Mode Form */}
+          {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/75 p-7 sm:p-8">
+            <div className="rounded-none border border-zinc-800/80 bg-zinc-900/75 p-7 sm:p-8">
               <div className="mb-6">
-                <h3 className="text-xl font-bold text-white">Send a Direct Message</h3>
+                <h3 className="text-xl font-bold text-white">Send a Message</h3>
                 <p className="text-xs text-zinc-400 mt-1">
-                  Fill out the form below. All messages reach my personal inbox immediately.
+                  Fill out the form below or email me directly at {email}.
                 </p>
               </div>
 
               {formSubmitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-8 text-center space-y-3"
+                  className="rounded-none border border-emerald-500/30 bg-emerald-950/20 p-8 text-center space-y-3"
                 >
-                  <div className="inline-flex p-3 rounded-full bg-emerald-500/20 text-emerald-400 mb-2">
+                  <div className="inline-flex p-3 rounded-none bg-emerald-500/20 text-emerald-400 mb-2">
                     <Check className="h-6 w-6" />
                   </div>
-                  <h4 className="text-lg font-bold text-white">Message Dispatched</h4>
+                  <h4 className="text-lg font-bold text-white">Message Sent</h4>
                   <p className="text-sm text-zinc-300 max-w-sm mx-auto">
-                    Thank you! Your message has been sent to Yasith. I will review it and reply
-                    within 24 hours.
+                    Thanks for reaching out. I will review your message and reply shortly.
                   </p>
                   <button
                     onClick={() => {
@@ -324,7 +290,7 @@ export function ContactSection() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   {apiError && (
-                    <div className="p-3.5 rounded-lg border border-amber-500/30 bg-amber-950/20 text-xs text-amber-200 flex items-start gap-2.5">
+                    <div className="p-3.5 rounded-none border border-amber-500/30 bg-amber-950/20 text-xs text-amber-200 flex items-start gap-2.5">
                       <AlertCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                       <div className="space-y-1">
                         <div>{apiError}</div>
@@ -355,7 +321,7 @@ export function ContactSection() {
                       value={formData.name}
                       onChange={(e) => handleChange("name", e.target.value)}
                       onBlur={() => handleBlur("name")}
-                      className={`w-full rounded-lg border bg-zinc-950/80 px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none transition-all ${
+                      className={`w-full rounded-none border bg-zinc-950/80 px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none transition-all ${
                         errors.name && touched.name
                           ? "border-red-500/70 focus:border-red-500 focus:ring-1 focus:ring-red-500"
                           : "border-zinc-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
@@ -385,7 +351,7 @@ export function ContactSection() {
                       value={formData.email}
                       onChange={(e) => handleChange("email", e.target.value)}
                       onBlur={() => handleBlur("email")}
-                      className={`w-full rounded-lg border bg-zinc-950/80 px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none transition-all ${
+                      className={`w-full rounded-none border bg-zinc-950/80 px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none transition-all ${
                         errors.email && touched.email
                           ? "border-red-500/70 focus:border-red-500 focus:ring-1 focus:ring-red-500"
                           : "border-zinc-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
@@ -409,11 +375,11 @@ export function ContactSection() {
                     </div>
                     <textarea
                       rows={4}
-                      placeholder="Tell me about your project, team opportunity, or inquiry..."
+                      placeholder="Tell me about your project, role, or inquiry..."
                       value={formData.message}
                       onChange={(e) => handleChange("message", e.target.value)}
                       onBlur={() => handleBlur("message")}
-                      className={`w-full rounded-lg border bg-zinc-950/80 px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none transition-all resize-none ${
+                      className={`w-full rounded-none border bg-zinc-950/80 px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:outline-none transition-all resize-none ${
                         errors.message && touched.message
                           ? "border-red-500/70 focus:border-red-500 focus:ring-1 focus:ring-red-500"
                           : "border-zinc-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
@@ -427,28 +393,24 @@ export function ContactSection() {
                     )}
                   </div>
 
-                  {/* Sleek Submit Button with Hover Micro-Interaction */}
-                  <motion.button
+                  {/* Submit Button */}
+                  <button
                     type="submit"
                     disabled={isSubmitting}
-                    whileHover={{ scale: 1.015 }}
-                    whileTap={{ scale: 0.985 }}
-                    className="group relative w-full inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-100 py-3.5 px-6 text-sm font-semibold text-zinc-950 hover:bg-white hover:shadow-[0_0_25px_rgba(255,255,255,0.3)] transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden"
+                    className="group w-full inline-flex items-center justify-center gap-2 rounded-none bg-zinc-100 py-3.5 px-6 text-sm font-semibold text-zinc-950 hover:bg-white transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-black/10 to-transparent pointer-events-none" />
-
                     {isSubmitting ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin text-zinc-900" />
-                        <span>Transmitting Message...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
                       <>
-                        <span>Transmit Message</span>
-                        <Send className="h-4 w-4 text-zinc-900 group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform" />
+                        <span>Send Message</span>
+                        <Send className="h-4 w-4 text-zinc-900 group-hover:translate-x-0.5 transition-transform" />
                       </>
                     )}
-                  </motion.button>
+                  </button>
                 </form>
               )}
             </div>
